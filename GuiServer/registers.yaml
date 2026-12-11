@@ -59,7 +59,11 @@ registers:
   - address: 1004
     type: int16
     mode: holding
-    initial_value: 3500  # flow_line_temperature (35.00°C)
+    initial_value: 3500  # flow_line_temperature (35.00 °C)
+  - address: 1010
+    type: uint16
+    mode: holding
+    initial_value: 4200  # compressor_unit_rating (42.00 %)
   - address: 1020
     type: uint32
     mode: holding
@@ -86,10 +90,14 @@ registers:
     type: uint16
     mode: holding
     initial_value: 1  # operating_state (Heizung)
+  - address: 1110
+    type: uint16
+    mode: holding
+    initial_value: 5800  # compressor_unit_rating (58.00 %)
   - address: 1104
     type: int16
     mode: holding
-    initial_value: 3500  # flow_line_temperature (35.00°C)
+    initial_value: 3850  # flow_line_temperature (38.50 °C)
   - address: 1120
     type: uint32
     mode: holding
@@ -111,11 +119,11 @@ registers:
   - address: 2002
     type: int16
     mode: holding
-    initial_value: 450  # actual_high_temperature (45.0°C)
+    initial_value: 450  # actual_high_temperature (45.0 °C)
   - address: 2050
     type: int16
     mode: holding
-    initial_value: 550  # target_high_temperature (55.0°C)
+    initial_value: 550  # target_high_temperature (55.0 °C)
 
   # Boiler 2 Sensors (2100-2150)
   - address: 2100
@@ -129,11 +137,11 @@ registers:
   - address: 2102
     type: int16
     mode: holding
-    initial_value: 450  # actual_high_temperature (45.0°C)
+    initial_value: 485  # actual_high_temperature (48.5 °C)
   - address: 2150
     type: int16
     mode: holding
-    initial_value: 550  # target_high_temperature (55.0°C)
+    initial_value: 520  # target_high_temperature (52.0 °C)
 
   # Buffer 1 Sensors (3000-3050)
   - address: 3000
@@ -147,11 +155,43 @@ registers:
   - address: 3002
     type: int16
     mode: holding
-    initial_value: 400  # actual_high_temp (40.0°C)
+    initial_value: 400  # actual_high_temp (40.0 °C)
   - address: 3050
     type: int16
     mode: holding
-    initial_value: 450  # maximum_buffer_temp (45.0°C)
+    initial_value: 450  # maximum_buffer_temp (45.0 °C)
+  - address: 3003
+    type: int16
+    mode: holding
+    initial_value: 350  # actual_low_temp (35.0 °C)
+  - address: 3004
+    type: int16
+    mode: holding
+    initial_value: 450  # buffer_temperature_high_setpoint (45.0 °C)
+  - address: 3005
+    type: int16
+    mode: holding
+    initial_value: 0  # request_type (keine Anforderung)
+  - address: 3006
+    type: int16
+    mode: holding
+    initial_value: 380  # request_flow_line_temp_setpoint (38.0 °C)
+  - address: 3007
+    type: int16
+    mode: holding
+    initial_value: 330  # request_return_line_temp_setpoint (33.0 °C)
+  - address: 3008
+    type: int16
+    mode: holding
+    initial_value: 50  # request_heat_sink_temp_diff_setpoint (5.0 K)
+  - address: 3009
+    type: int16
+    mode: holding
+    initial_value: 60  # modbus_request_heating_capacity (6.0 kW)
+  - address: 3051
+    type: int16
+    mode: holding
+    initial_value: 10  # pv_temperature_increase (1.0 K)
 
   # Buffer 2 Sensors (3000-3050)
   - address: 3100
@@ -165,11 +205,43 @@ registers:
   - address: 3102
     type: int16
     mode: holding
-    initial_value: 400  # actual_high_temp (40.0°C)
+    initial_value: 435  # actual_high_temp (43.5 °C)
   - address: 3150
     type: int16
     mode: holding
-    initial_value: 450  # maximum_buffer_temp (45.0°C)    
+    initial_value: 500  # maximum_buffer_temp (50.0 °C)
+  - address: 3103
+    type: int16
+    mode: holding
+    initial_value: 370  # actual_low_temp (37.0 °C)
+  - address: 3104
+    type: int16
+    mode: holding
+    initial_value: 475  # buffer_temperature_high_setpoint (47.5 °C)
+  - address: 3105
+    type: int16
+    mode: holding
+    initial_value: 0  # request_type (keine Anforderung)
+  - address: 3106
+    type: int16
+    mode: holding
+    initial_value: 410  # request_flow_line_temp_setpoint (41.0 °C)
+  - address: 3107
+    type: int16
+    mode: holding
+    initial_value: 350  # request_return_line_temp_setpoint (35.0 °C)
+  - address: 3108
+    type: int16
+    mode: holding
+    initial_value: 60  # request_heat_sink_temp_diff_setpoint (6.0 K)
+  - address: 3109
+    type: int16
+    mode: holding
+    initial_value: 85  # modbus_request_heating_capacity (8.5 kW)
+  - address: 3151
+    type: int16
+    mode: holding
+    initial_value: 20  # pv_temperature_increase (2.0 K)
 
   # Solar 1 Sensors (4000-4050)
   - address: 4000
@@ -179,7 +251,7 @@ registers:
   - address: 4001
     type: uint16
     mode: holding
-    initial_value: 1  # operating_state (Active)
+    initial_value: 1  # operating_state (Heizen)
   - address: 4002
     type: int16
     mode: holding
@@ -187,15 +259,11 @@ registers:
   - address: 4003
     type: int16
     mode: holding
-    initial_value: 450  # storage_temperature (45.0°C)
+    initial_value: 450  # storage_1_temperature (45.0°C)
   - address: 4004
     type: int16
     mode: holding
-    initial_value: 50  # power_current (5.0 kW)
-  - address: 4005
-    type: int32
-    mode: holding
-    initial_value: 10000  # energy_total (10000 kWh)
+    initial_value: 400  # storage_2_temperature (40.0°C)
 
   # Heating Circuit 1 Sensors (5000-5050)
   - address: 5000
@@ -209,27 +277,43 @@ registers:
   - address: 5002
     type: int16
     mode: holding
-    initial_value: 350  # flow_line_temperature (35.0°C)
+    initial_value: 350  # flow_line_temperature (35.0 °C)
   - address: 5003
     type: int16
     mode: holding
-    initial_value: 300  # return_line_temperature (30.0°C)
+    initial_value: 300  # return_line_temperature (30.0 °C)
   - address: 5004
     type: int16
     mode: holding
-    initial_value: 220  # room_device_temperature (22.0°C)
+    initial_value: 220  # room_device_temperature (22.0 °C)
   - address: 5050
     type: int16
     mode: holding
-    initial_value: 50  # set_flow_line_offset_temperature (5.0°C)
+    initial_value: 50  # set_flow_line_offset_temperature (5.0 K)
   - address: 5051
     type: int16
     mode: holding
-    initial_value: 210  # target_room_temperature (21.0°C)
+    initial_value: 210  # target_room_temperature (21.0 °C)
   - address: 5052
     type: int16
     mode: holding
-    initial_value: 240  # cooling_mode_room_temperature (24.0°C)
+    initial_value: 240  # cooling_mode_room_temperature (24.0 °C)
+  - address: 5005
+    type: int16
+    mode: holding
+    initial_value: 350  # set_flow_line_temperature (35.0 °C)
+  - address: 5006
+    type: int16
+    mode: holding
+    initial_value: 2  # operating_mode (AUTOMATIK)
+  - address: 5007
+    type: int16
+    mode: holding
+    initial_value: 360  # flow_line_temperature_setpoint / target_temp_flow_line (36.0 °C)
+  - address: 5053
+    type: int16
+    mode: holding
+    initial_value: 5  # pv_temperature_increase (0.5 K)
 
 
     # Heating Circuit 2 Sensors (5100-5150)
@@ -244,24 +328,366 @@ registers:
   - address: 5102
     type: int16
     mode: holding
-    initial_value: 350  # flow_line_temperature (35.0°C)
+    initial_value: 315  # flow_line_temperature (31.5 °C)
   - address: 5103
     type: int16
     mode: holding
-    initial_value: 300  # return_line_temperature (30.0°C)
+    initial_value: 275  # return_line_temperature (27.5 °C)
   - address: 5104
     type: int16
     mode: holding
-    initial_value: 220  # room_device_temperature (22.0°C)
+    initial_value: 205  # room_device_temperature (20.5 °C)
   - address: 5150
     type: int16
     mode: holding
-    initial_value: 50  # set_flow_line_offset_temperature (5.0°C)
+    initial_value: 20  # set_flow_line_offset_temperature (2.0 K)
   - address: 5151
     type: int16
     mode: holding
-    initial_value: 210  # target_room_temperature (21.0°C)
+    initial_value: 200  # target_room_temperature (20.0 °C)
   - address: 5152
     type: int16
     mode: holding
-    initial_value: 240  # cooling_mode_room_temperature (24.0°C)
+    initial_value: 250  # cooling_mode_room_temperature (25.0 °C)
+  - address: 5105
+    type: int16
+    mode: holding
+    initial_value: 320  # set_flow_line_temperature (32.0 °C)
+  - address: 5106
+    type: int16
+    mode: holding
+    initial_value: 2  # operating_mode (AUTOMATIK)
+  - address: 5107
+    type: int16
+    mode: holding
+    initial_value: 330  # flow_line_temperature_setpoint / target_temp_flow_line (33.0 °C)
+  - address: 5153
+    type: int16
+    mode: holding
+    initial_value: 15  # pv_temperature_increase (1.5 K)
+
+  # Weitere Register (Lambda-Integration / Register-Übersicht), nicht in der GUI konfigurierbar
+  - address: 100
+    type: int16
+    mode: holding
+    initial_value: 0  # emgr_error_number
+  - address: 101
+    type: uint16
+    mode: holding
+    initial_value: 0  # emgr_operating_state
+  - address: 1005
+    type: int16
+    mode: holding
+    initial_value: 3000  # return_line_temperature (30.00 °C)
+  - address: 1006
+    type: int16
+    mode: holding
+    initial_value: 1200  # volume_flow_heat_sink (1200 l/h)
+  - address: 1007
+    type: int16
+    mode: holding
+    initial_value: 800  # energy_source_inlet_temperature (8.00 °C)
+  - address: 1008
+    type: int16
+    mode: holding
+    initial_value: 500  # energy_source_outlet_temperature (5.00 °C)
+  - address: 1009
+    type: int16
+    mode: holding
+    initial_value: 2500  # volume_flow_energy_source (25.00 l/min)
+  - address: 1011
+    type: int16
+    mode: holding
+    initial_value: 65  # actual_heating_capacity (6.5 kW)
+  - address: 1012
+    type: int16
+    mode: holding
+    initial_value: 1500  # inverter_power_consumption (1500 W)
+  - address: 1013
+    type: int16
+    mode: holding
+    initial_value: 433  # cop (4.33)
+  - address: 1014
+    type: uint16
+    mode: holding
+    initial_value: 0  # modbus_request_release_password
+  - address: 1015
+    type: int16
+    mode: holding
+    initial_value: 0  # request_type
+  - address: 1016
+    type: int16
+    mode: holding
+    initial_value: 350  # requested_flow_line_temperature (35.0 °C)
+  - address: 1017
+    type: int16
+    mode: holding
+    initial_value: 300  # requested_return_line_temperature (30.0 °C)
+  - address: 1018
+    type: int16
+    mode: holding
+    initial_value: 50  # requested_flow_to_return_line_temperature_difference (5.0 K)
+  - address: 1019
+    type: int16
+    mode: holding
+    initial_value: 0  # relais_state_2nd_heating_stage
+  - address: 1024
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_24
+  - address: 1025
+    type: uint16
+    mode: holding
+    initial_value: 4500  # vda_rating (45.00 %)
+  - address: 1026
+    type: int16
+    mode: holding
+    initial_value: 7500  # hot_gas_temperature (75.00 °C)
+  - address: 1027
+    type: int16
+    mode: holding
+    initial_value: 300  # subcooling_temperature (3.00 K)
+  - address: 1028
+    type: int16
+    mode: holding
+    initial_value: 200  # suction_gas_temperature (2.00 °C)
+  - address: 1029
+    type: int16
+    mode: holding
+    initial_value: 3700  # condensation_temperature (37.00 °C)
+  - address: 1030
+    type: int16
+    mode: holding
+    initial_value: -200  # evaporation_temperature (-2.00 °C)
+  - address: 1031
+    type: uint16
+    mode: holding
+    initial_value: 4000  # eqm_rating (40.00 %)
+  - address: 1032
+    type: uint16
+    mode: holding
+    initial_value: 3000  # expansion_valve_opening_angle (30.00 %)
+  - address: 1033
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_33
+  - address: 1050
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_50
+  - address: 1051
+    type: uint16
+    mode: holding
+    initial_value: 90  # dhw_output_power_15c (9.0 kW)
+  - address: 1052
+    type: uint16
+    mode: holding
+    initial_value: 30  # heating_min_output_power_15c (3.0 kW)
+  - address: 1053
+    type: uint16
+    mode: holding
+    initial_value: 100  # heating_max_output_power_15c (10.0 kW)
+  - address: 1054
+    type: uint16
+    mode: holding
+    initial_value: 35  # heating_min_output_power_0c (3.5 kW)
+  - address: 1055
+    type: uint16
+    mode: holding
+    initial_value: 90  # heating_max_output_power_0c (9.0 kW)
+  - address: 1056
+    type: uint16
+    mode: holding
+    initial_value: 40  # heating_min_output_power_minus15c (4.0 kW)
+  - address: 1057
+    type: uint16
+    mode: holding
+    initial_value: 75  # heating_max_output_power_minus15c (7.5 kW)
+  - address: 1058
+    type: uint16
+    mode: holding
+    initial_value: 25  # cooling_min_output_power (2.5 kW)
+  - address: 1059
+    type: uint16
+    mode: holding
+    initial_value: 70  # cooling_max_output_power (7.0 kW)
+  - address: 1060
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_60
+  - address: 1105
+    type: int16
+    mode: holding
+    initial_value: 3250  # return_line_temperature (32.50 °C)
+  - address: 1106
+    type: int16
+    mode: holding
+    initial_value: 1500  # volume_flow_heat_sink (1500 l/h)
+  - address: 1107
+    type: int16
+    mode: holding
+    initial_value: 1050  # energy_source_inlet_temperature (10.50 °C)
+  - address: 1108
+    type: int16
+    mode: holding
+    initial_value: 700  # energy_source_outlet_temperature (7.00 °C)
+  - address: 1109
+    type: int16
+    mode: holding
+    initial_value: 3000  # volume_flow_energy_source (30.00 l/min)
+  - address: 1111
+    type: int16
+    mode: holding
+    initial_value: 82  # actual_heating_capacity (8.2 kW)
+  - address: 1112
+    type: int16
+    mode: holding
+    initial_value: 2100  # inverter_power_consumption (2100 W)
+  - address: 1113
+    type: int16
+    mode: holding
+    initial_value: 390  # cop (3.90)
+  - address: 1114
+    type: uint16
+    mode: holding
+    initial_value: 0  # modbus_request_release_password
+  - address: 1115
+    type: int16
+    mode: holding
+    initial_value: 0  # request_type
+  - address: 1116
+    type: int16
+    mode: holding
+    initial_value: 385  # requested_flow_line_temperature (38.5 °C)
+  - address: 1117
+    type: int16
+    mode: holding
+    initial_value: 325  # requested_return_line_temperature (32.5 °C)
+  - address: 1118
+    type: int16
+    mode: holding
+    initial_value: 60  # requested_flow_to_return_line_temperature_difference (6.0 K)
+  - address: 1119
+    type: int16
+    mode: holding
+    initial_value: 0  # relais_state_2nd_heating_stage
+  - address: 1124
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_24
+  - address: 1125
+    type: uint16
+    mode: holding
+    initial_value: 6000  # vda_rating (60.00 %)
+  - address: 1126
+    type: int16
+    mode: holding
+    initial_value: 8200  # hot_gas_temperature (82.00 °C)
+  - address: 1127
+    type: int16
+    mode: holding
+    initial_value: 450  # subcooling_temperature (4.50 K)
+  - address: 1128
+    type: int16
+    mode: holding
+    initial_value: 400  # suction_gas_temperature (4.00 °C)
+  - address: 1129
+    type: int16
+    mode: holding
+    initial_value: 4000  # condensation_temperature (40.00 °C)
+  - address: 1130
+    type: int16
+    mode: holding
+    initial_value: 50  # evaporation_temperature (0.50 °C)
+  - address: 1131
+    type: uint16
+    mode: holding
+    initial_value: 5500  # eqm_rating (55.00 %)
+  - address: 1132
+    type: uint16
+    mode: holding
+    initial_value: 4500  # expansion_valve_opening_angle (45.00 %)
+  - address: 1133
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_33
+  - address: 1150
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_50
+  - address: 1151
+    type: uint16
+    mode: holding
+    initial_value: 120  # dhw_output_power_15c (12.0 kW)
+  - address: 1152
+    type: uint16
+    mode: holding
+    initial_value: 40  # heating_min_output_power_15c (4.0 kW)
+  - address: 1153
+    type: uint16
+    mode: holding
+    initial_value: 130  # heating_max_output_power_15c (13.0 kW)
+  - address: 1154
+    type: uint16
+    mode: holding
+    initial_value: 45  # heating_min_output_power_0c (4.5 kW)
+  - address: 1155
+    type: uint16
+    mode: holding
+    initial_value: 120  # heating_max_output_power_0c (12.0 kW)
+  - address: 1156
+    type: uint16
+    mode: holding
+    initial_value: 50  # heating_min_output_power_minus15c (5.0 kW)
+  - address: 1157
+    type: uint16
+    mode: holding
+    initial_value: 100  # heating_max_output_power_minus15c (10.0 kW)
+  - address: 1158
+    type: uint16
+    mode: holding
+    initial_value: 35  # cooling_min_output_power (3.5 kW)
+  - address: 1159
+    type: uint16
+    mode: holding
+    initial_value: 95  # cooling_max_output_power (9.5 kW)
+  - address: 1160
+    type: uint16
+    mode: holding
+    initial_value: 0  # config_parameter_60
+  - address: 2003
+    type: int16
+    mode: holding
+    initial_value: 380  # actual_low_temperature (38.0 °C)
+  - address: 2004
+    type: int16
+    mode: holding
+    initial_value: 350  # actual_circulation_temperature (35.0 °C)
+  - address: 2005
+    type: int16
+    mode: holding
+    initial_value: 0  # actual_circulation_pump_state
+  - address: 2099
+    type: int16
+    mode: holding
+    initial_value: 0  # dummy_fw2
+  - address: 2103
+    type: int16
+    mode: holding
+    initial_value: 415  # actual_low_temperature (41.5 °C)
+  - address: 2104
+    type: int16
+    mode: holding
+    initial_value: 375  # actual_circulation_temperature (37.5 °C)
+  - address: 2105
+    type: int16
+    mode: holding
+    initial_value: 0  # actual_circulation_pump_state
+  - address: 4050
+    type: int16
+    mode: holding
+    initial_value: 800  # maximum_buffer_temperature (80.0°C)
+  - address: 4051
+    type: int16
+    mode: holding
+    initial_value: 600  # buffer_changeover_temperature (60.0°C)

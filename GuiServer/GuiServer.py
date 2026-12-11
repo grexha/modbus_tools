@@ -60,6 +60,7 @@ class ModbusGUI:
         
         self.create_widgets()
         self.start_polling()
+        self.start_server()  # Server beim Programmstart direkt starten
         
     def create_widgets(self):
         """Erstelle GUI-Widgets."""
@@ -219,8 +220,8 @@ class ModbusGUI:
     def create_register_controls(self):
         """Erstelle Register-Kontroll-Elemente."""
         # Group registers by component
-        hp1_registers = [(0, 1), (1000, 1003)]  # ambient + HP1
-        hp2_registers = [(1100, 1103)]
+        hp1_registers = [(0, 1), (1000, 1010)]  # ambient + HP1
+        hp2_registers = [(1100, 1110)]
         boiler1_registers = [(2001, 2001)]
         boiler2_registers = [(2101, 2101)]
         buffer1_registers = [(3001, 3001)]
@@ -291,7 +292,16 @@ class ModbusGUI:
         
         var = tk.StringVar()
         self.register_vars[address] = var
-        
+
+        # Skalierte Zahlenwerte (z.B. Prozent) als Eingabefeld statt Auswahlliste
+        if "scale" in mapping:
+            entry = tk.Entry(frame, textvariable=var, width=8)
+            entry.pack(side=tk.LEFT)
+            self.register_widgets[address] = frame
+            entry.bind("<Return>", lambda e, a=address: self.on_scaled_register_changed(a, e.widget))
+            entry.bind("<FocusOut>", lambda e, a=address: self.on_scaled_register_changed(a, e.widget))
+            return
+
         combobox = ttk.Combobox(frame, textvariable=var, width=25, 
                                state="readonly")
         combobox.pack(side=tk.LEFT)
@@ -323,7 +333,9 @@ class ModbusGUI:
             # Set the value in the GUI
             if saved_value is not None:
                 mapping = REGISTER_MAPPINGS[addr]
-                if mapping["mapping"]:
+                if "scale" in mapping:
+                    var.set(f"{saved_value * mapping['scale']:g}")
+                elif mapping["mapping"]:
                     # Find the option that matches the value
                     options = [f"{k} - {v}" for k, v in mapping["mapping"].items()]
                     for option in options:
@@ -356,7 +368,29 @@ class ModbusGUI:
                     self.add_log(f"Register {address} changed to {value}")
             except ValueError:
                 pass
-    
+
+    def on_scaled_register_changed(self, address, entry):
+        """Skalierter Zahlenwert (z.B. Prozent) wurde im Eingabefeld bestätigt."""
+        scale = REGISTER_MAPPINGS[address]["scale"]
+        try:
+            value = float(self.register_vars[address].get().strip().replace(",", "."))
+            if not 0 <= value <= 100:
+                raise ValueError(value)
+        except ValueError:
+            entry.config(bg="#ffcccc")  # ungültige Eingabe markieren
+            return
+        entry.config(bg="white")
+
+        raw = round(value / scale)
+        current = get_register_value(self.state, address, self.default_values.get(address))
+        if current == raw:
+            return
+
+        update_register_value(self.state, address, raw)
+        if self.server_thread and self.server_thread.running:
+            self.server_thread.update_register_value(address, raw)
+        self.add_log(f"Register {address} changed to {raw} ({value:g} %)")
+
     def on_mode_changed(self):
         """WP-Modus wurde geändert."""
         self.state["heat_pump_mode"] = self.wp_mode_var.get()
@@ -434,6 +468,13 @@ class ModbusGUI:
         # Filter registers based on WP mode
         hp_mode = self.wp_mode_var.get()
         filtered_registers = filter_registers_for_mode(self.registers, hp_mode)
+
+        # In der GUI gesetzte Werte aus dem State statt der YAML-Startwerte verwenden
+        filtered_registers = [
+            {**reg, 'initial_value': get_register_value(self.state, reg['address'], reg['initial_value'])}
+            if reg['address'] in REGISTER_MAPPINGS else reg
+            for reg in filtered_registers
+        ]
 
         self.add_log(f"Starting server with {len(filtered_registers)} registers (WP mode: {hp_mode})")
 

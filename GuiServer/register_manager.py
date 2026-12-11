@@ -36,6 +36,12 @@ REGISTER_MAPPINGS = {
         "mapping": HP_OPERATING_STATE,
         "description": "hp1_operating_state"
     },
+    1010: {
+        "name": "Verdichterleistung (%)",
+        "mapping": None,
+        "scale": 0.01,
+        "description": "hp1_compressor_unit_rating"
+    },
     1100: {
         "name": "Error State",
         "mapping": HP_ERROR_STATE,
@@ -50,6 +56,12 @@ REGISTER_MAPPINGS = {
         "name": "Operating State",
         "mapping": HP_OPERATING_STATE,
         "description": "hp2_operating_state"
+    },
+    1110: {
+        "name": "Verdichterleistung (%)",
+        "mapping": None,
+        "scale": 0.01,
+        "description": "hp2_compressor_unit_rating"
     },
     2001: {
         "name": "Operating State",

@@ -1,0 +1,93 @@
+Device_Type,Device_Abbr,Sensor_Key,Register_Address,Relative_Address,Name,Unit,Scale,Precision,Data_Type,Writeable,State_Class,Device_Class,Text_Mapping
+General,main,ambient_error_number,0,0,Ambient Error Number,,1,0,int16,FALSCH,total,,FALSCH
+General,main,ambient_operating_state,1,1,Ambient Operating State,,1,0,uint16,FALSCH,,,WAHR
+General,main,ambient_temperature,2,2,Ambient Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+General,main,ambient_temperature_1h,3,3,Ambient Temperature 1h,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+General,main,ambient_temperature_calculated,4,4,Ambient Temperature Calculated,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+General,main,emgr_error_number,100,100,E-Manager Error Number,,1,0,int16,FALSCH,total,,FALSCH
+General,main,emgr_operating_state,101,101,E-Manager Operating State,,1,0,uint16,FALSCH,,,WAHR
+General,main,emgr_actual_power,102,102,E-Manager Actual Power,W,1,0,int16,FALSCH,measurement,,FALSCH
+General,main,emgr_actual_power_consumption,103,103,E-Manager Power Consumption,W,1,0,int16,FALSCH,measurement,,FALSCH
+General,main,emgr_power_consumption_setpoint,104,104,E-Manager Power Consumption Setpoint,W,1,0,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,error_state,1000,0,Error State,,1,0,uint16,FALSCH,,,WAHR
+Heat Pump,hp,error_number,1001,1,Error Number,,1,0,int16,FALSCH,total,,FALSCH
+Heat Pump,hp,state,1002,2,State,,1,0,uint16,FALSCH,,,WAHR
+Heat Pump,hp,operating_state,1003,3,Operating State,,1,0,uint16,FALSCH,,,WAHR
+Heat Pump,hp,flow_line_temperature,1004,4,Flow Line Temperature,°C,"0,01",1,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,return_line_temperature,1005,5,Return Line Temperature,°C,"0,01",1,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,volume_flow_heat_sink,1006,6,Volume Flow Heat Sink,l/min,"0,01",1,int16,FALSCH,total,,FALSCH
+Heat Pump,hp,energy_source_inlet_temperature,1007,7,Energy Source Inlet Temperature,°C,"0,01",1,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,energy_source_outlet_temperature,1008,8,Energy Source Outlet Temperature,°C,"0,01",1,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,volume_flow_energy_source,1009,9,Volume Flow Energy Source,l/min,"0,01",1,int16,FALSCH,total,,FALSCH
+Heat Pump,hp,compressor_unit_rating,1010,10,Compressor Unit Rating,%,"0,01",0,uint16,FALSCH,total,,FALSCH
+Heat Pump,hp,actual_heating_capacity,1011,11,Actual Heating Capacity,kW,"0,1",1,int16,FALSCH,total,,FALSCH
+Heat Pump,hp,inverter_power_consumption,1012,12,Inverter Power Consumption,W,1,0,int16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,cop,1013,13,COP,,"0,01",6,int16,FALSCH,total,,FALSCH
+Heat Pump,hp,Modbus request release password ,1014,14,Modbus request release password,,1,0,uint16,WAHR,measurement,,FALSCH
+Heat Pump,hp,request_type,1015,15,Request-Type,,1,0,uint16,WAHR,total,,FALSCH
+Heat Pump,hp,requested_flow_line_temperature,1016,16,Requested Flow Line Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heat Pump,hp,requested_return_line_temperature,1017,17,Requested Return Line Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heat Pump,hp,requested_flow_to_return_line_temperature_difference,1018,18,Requested Flow to Return Line Temperature Difference,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heat Pump,hp,relais_state_2nd_heating_stage,1019,19,Relais State 2nd Heating Stage,,1,0,int16,FALSCH,,,WAHR
+Heat Pump,hp,compressor_power_consumption_accumulated,1020,20,Compressor Power Consumption Accumulated,Wh,1,0,int32,FALSCH,total_increasing,,FALSCH
+Heat Pump,hp,compressor_thermal_energy_output_accumulated,1022,22,Compressor Thermal Energy Output Accumulated,Wh,1,0,int32,FALSCH,total_increasing,,FALSCH
+Heat Pump,hp,config_parameter_24,1024,24,Unknown Parameter (R1024),,1,0,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,vda_rating,1025,25,VdA Rating,%,"0,01",6,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,hot_gas_temperature,1026,26,Hot Gas Temperature,°C,"0,01",6,int16,FALSCH,measurement,temperature,FALSCH
+Heat Pump,hp,subcooling_temperature,1027,27,Subcooling Temperature,°C,"0,01",6,int16,FALSCH,measurement,temperature,FALSCH
+Heat Pump,hp,suction_gas_temperature,1028,28,Suction Gas Temperature,°C,"0,01",6,int16,FALSCH,measurement,temperature,FALSCH
+Heat Pump,hp,condensation_temperature,1029,29,Condensation Temperature,°C,"0,01",6,int16,FALSCH,measurement,temperature,FALSCH
+Heat Pump,hp,evaporation_temperature,1030,30,Evaporation Temperature,°C,"0,01",6,int16,FALSCH,measurement,temperature,FALSCH
+Heat Pump,hp,eqm_rating,1031,31,EqM Rating,%,"0,01",6,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,expansion_valve_opening_angle,1032,32,Expansion Valve Opening Angle,%,"0,01",6,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,config_parameter_33,1033,33,Unknown Parameter (R1033),,1,0,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,config_parameter_50,1050,50,Unknown Parameter (R1050),,1,0,uint16,FALSCH,measurement,,FALSCH
+Heat Pump,hp,dhw_output_power_15c,1051,51,DHW Output Power at 15°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_min_output_power_15c,1052,52,Heating Min Output Power at 15°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_max_output_power_15c,1053,53,Heating Max Output Power at 15°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_min_output_power_0c,1054,54,Heating Min Output Power at 0°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_max_output_power_0c,1055,55,Heating Max Output Power at 0°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_min_output_power_minus15c,1056,56,Heating Min Output Power at -15°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,heating_max_output_power_minus15c,1057,57,Heating Max Output Power at -15°C,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,cooling_min_output_power,1058,58,Cooling Min Output Power,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,cooling_max_output_power,1059,59,Cooling Max Output Power,kW,"0,1",1,uint16,WAHR,measurement,power,FALSCH
+Heat Pump,hp,config_parameter_60,1060,60,Unknown Parameter (R1060),,1,0,uint16,FALSCH,measurement,,FALSCH
+Boiler,boil,error_number,2000,0,Error Number,,1,0,int16,FALSCH,total,,FALSCH
+Boiler,boil,operating_state,2001,1,Operating State,,1,0,uint16,FALSCH,,,WAHR
+Boiler,boil,actual_high_temperature,2002,2,Actual High Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Boiler,boil,actual_low_temperature,2003,3,Actual Low Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Boiler,boil,actual_circulation_temperature,2004,4,Actual Circulation Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Boiler,boil,actual_circulation_pump_state,2005,5,Circulation Pump State,,1,0,int16,FALSCH,,,WAHR
+Boiler,boil,target_high_temperature,2050,50,Target High Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Boiler,boil,maximum_boiler_temperature,2050,50,Maximum Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Boiler,boil,dummy_fw2,2099,99,Dummy Boiler FW2,,1,0,int16,FALSCH,total,,FALSCH
+Buffer,buff,error_number,3000,0,Error Number,,1,0,int16,FALSCH,,,FALSCH
+Buffer,buff,operating_state,3001,1,Operating State,,1,0,uint16,FALSCH,,,WAHR
+Buffer,buff,actual_high_temperature,3002,2,Actual High Temperature,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,actual_low_temperature,3003,3,Actual Low Temperature,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,buffer_temperature_high_setpoint,3004,4,Buffer High Temperature Setpoint,°C,"0,1",1,int16,WAHR,,,FALSCH
+Buffer,buff,request_type,3005,5,Request Type,,1,0,int16,FALSCH,,,WAHR
+Buffer,buff,request_flow_line_temp_setpoint,3006,6,Flow Line Temperature Setpoint,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,request_return_line_temp_setpoint,3007,7,Return Line Temperature Setpoint,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,request_heat_sink_temp_diff_setpoint,3008,8,Heat Sink Temperature Difference Setpoint,K,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,modbus_request_heating_capacity,3009,9,Requested Heating Capacity,kW,"0,1",1,int16,FALSCH,,,FALSCH
+Buffer,buff,maximum_buffer_temp,3050,50,Maximum Temperature,°C,"0,1",1,int16,WAHR,,,FALSCH
+Solar,sol,error_number,4000,0,Error Number,,1,0,int16,FALSCH,,,FALSCH
+Solar,sol,operating_state,4001,1,Operating State,,1,0,uint16,FALSCH,,,WAHR
+Solar,sol,collector_temperature,4002,2,Collector Temperature,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Solar,sol,storage_temperature,4003,3,Storage Temperature,°C,"0,1",1,int16,FALSCH,,,FALSCH
+Solar,sol,power_current,4004,4,Power Current,kW,"0,1",1,int16,FALSCH,,,FALSCH
+Solar,sol,energy_total,4005,5,Energy Total,kWh,1,0,int32,FALSCH,,,FALSCH
+Solar,sol,maximum_buffer_temperature,4050,50,Maximum Buffer Temperature,°C,"0,1",1,int16,WAHR,,,FALSCH
+Solar,sol,buffer_changeover_temperature,4051,51,Buffer Changeover Temperature,°C,"0,1",1,int16,WAHR,,,FALSCH
+Heating Circuit,hc,error_number,5000,0,Error Number,,1,0,int16,FALSCH,total,,FALSCH
+Heating Circuit,hc,operating_state,5001,1,Operating State,,1,0,uint16,FALSCH,,,WAHR
+Heating Circuit,hc,flow_line_temperature,5002,2,Flow Line Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Heating Circuit,hc,return_line_temperature,5003,3,Return Line Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Heating Circuit,hc,room_device_temperature,5004,4,Room Device Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heating Circuit,hc,set_flow_line_temperature,5005,5,Set Flow Line Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heating Circuit,hc,operating_mode,5006,6,Operating Mode,,1,0,int16,WAHR,,,WAHR
+Heating Circuit,hc,target_temp_flow_line,5007,7,Target Flow Line Temperature,°C,"0,1",1,int16,FALSCH,measurement,,FALSCH
+Heating Circuit,hc,set_flow_line_offset_temperature,5050,50,Set Flow Line Offset Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heating Circuit,hc,target_room_temperature,5051,51,Target Room Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH
+Heating Circuit,hc,set_cooling_mode_room_temperature,5052,52,Set Cooling Mode Room Temperature,°C,"0,1",1,int16,WAHR,measurement,,FALSCH

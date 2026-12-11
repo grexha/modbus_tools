@@ -274,8 +274,8 @@ def setup_modbus_server(registers, log_queue=None, int32_order="high_first"):
             word_a, word_b = encode_32bit(value, int32_order)
             values = [word_a, word_b]
         else:
-            values = [value]
-        
+            values = [value & 0xFFFF]  # negative int16-Werte als Zweierkomplement
+
         try:
             if mode == 'holding':
                 store.setValues(3, addr, values)
